@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the following paper."
+title: "From OCR to Vision-Language Models: A Survey of Trustworthy Multimodal Document AI in Insurance"
+abstract: >-
+  Code and reproducible empirical study for a survey that reframes document AI in
+  insurance as a multimodal information-fusion problem, comparing early,
+  intermediate, and late/evidential fusion across two real insurance image domains.
+authors:
+  - family-names: Masum
+    given-names: Maidul Hasan
+  - family-names: Ferdaus
+    given-names: Md Meftahul
+    email: mferdaus@uno.edu
+    affiliation: University of New Orleans
+  - family-names: Showmik
+    given-names: Shakib Sahariar
+  - family-names: Alam
+    given-names: A K M Shafin
+  - family-names: Ahmed
+    given-names: Iftekhar Uddin
+license: MIT
+preferred-citation:
+  type: article
+  title: "From OCR to Vision-Language Models: A Survey of Trustworthy Multimodal Document AI in Insurance"
+  authors:
+    - family-names: Masum
+      given-names: Maidul Hasan
+    - family-names: Ferdaus
+      given-names: Md Meftahul
+    - family-names: Showmik
+      given-names: Shakib Sahariar
+    - family-names: Alam
+      given-names: A K M Shafin
+    - family-names: Ahmed
+      given-names: Iftekhar Uddin
+  journal: "Information Fusion"
+  year: 2026
+  notes: "Manuscript under review"

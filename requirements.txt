@@ -1,0 +1,21 @@
+# Core scientific stack
+numpy
+pandas
+scikit-learn==1.9.0
+matplotlib
+pillow
+
+# Deep learning.
+# Install the CUDA (or CPU) build of PyTorch BEFORE this file, e.g.:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+torchvision==0.21.0
+
+# Encoders and document VLM (CLIP, SigLIP, DINOv2, MPNet, GOT-OCR 2.0)
+transformers==5.12.1
+datasets
+huggingface_hub
+
+# OCR engines for the parsing front-end / Exp A
+easyocr==1.7.2
+python-doctr[torch]==1.0.1

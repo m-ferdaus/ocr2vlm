@@ -1,0 +1,34 @@
+\begin{table*}[!t]
+\centering
+\setlength{\tabcolsep}{5pt}
+\caption{Empirical comparison of the three fusion paradigms on \emph{two} real
+insurance image domains, each coupled with a \emph{document} modality (a
+First-Notice-of-Loss form rendered from the loss narrative, degraded, and read back
+by an OCR engine) and tabular policy/loss fields, conditioned on the real
+image-derived severity, with $\sim$20\% of narratives in conflict with the photo.
+Frozen ResNet-18/MiniLM encoders, identical MLP capacity; mean $\pm$ s.d.\ over five
+seeds. \textbf{Acc.}\ and \textbf{ECE} are at full modality (\textbf{ECE$_{\text{ts}}$}
+after temperature scaling fit on validation); \textbf{worst} is the lowest accuracy
+under any single dropped modality (photo, document, or tabular);
+\textbf{Acc$_{\text{conf}}$} is accuracy on the conflicting-evidence subset;
+\textbf{Sel@.8} is selective accuracy at 80\% coverage. Substituting clean text for
+the OCR'd document shifts accuracy by at most 0.006 on average, so parsing is not the
+bottleneck; the paradigms separate on robustness, conflict handling, and calibration.}
+\label{tab:empirical}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Fusion paradigm} & \textbf{Acc.}$\uparrow$ & \textbf{ECE}$\downarrow$ & \textbf{ECE$_{\text{ts}}$}$\downarrow$ & \textbf{worst}$\uparrow$ & \textbf{Acc$_{\text{conf}}$}$\uparrow$ & \textbf{Sel@.8}$\uparrow$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Auto claims}~(2300 photos; OCR mean CER 4.7\%)} \\[1pt]
+\quad Early & 0.879\,$\pm$\,0.004 & 0.094\,$\pm$\,0.006 & 0.033\,$\pm$\,0.008 & 0.804\,$\pm$\,0.006 & 0.499\,$\pm$\,0.036 & 0.951\,$\pm$\,0.004 \\
+\quad Intermediate & 0.866\,$\pm$\,0.012 & 0.081\,$\pm$\,0.022 & 0.046\,$\pm$\,0.009 & 0.800\,$\pm$\,0.025 & 0.450\,$\pm$\,0.056 & 0.932\,$\pm$\,0.007 \\
+\quad Late/Evidential & 0.893\,$\pm$\,0.012 & 0.081\,$\pm$\,0.039 & 0.056\,$\pm$\,0.025 & 0.797\,$\pm$\,0.032 & 0.720\,$\pm$\,0.044 & 0.959\,$\pm$\,0.010 \\
+\midrule
+\multicolumn{7}{l}{\textit{Property claims}~(638 photos; OCR mean CER 4.3\%)} \\[1pt]
+\quad Early & 0.827\,$\pm$\,0.033 & 0.130\,$\pm$\,0.036 & 0.092\,$\pm$\,0.011 & 0.746\,$\pm$\,0.044 & 0.448\,$\pm$\,0.101 & 0.906\,$\pm$\,0.031 \\
+\quad Intermediate & 0.821\,$\pm$\,0.029 & 0.122\,$\pm$\,0.028 & 0.084\,$\pm$\,0.019 & 0.746\,$\pm$\,0.047 & 0.514\,$\pm$\,0.095 & 0.881\,$\pm$\,0.026 \\
+\quad Late/Evidential & 0.858\,$\pm$\,0.030 & 0.063\,$\pm$\,0.016 & 0.065\,$\pm$\,0.010 & 0.783\,$\pm$\,0.037 & 0.735\,$\pm$\,0.077 & 0.914\,$\pm$\,0.019 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

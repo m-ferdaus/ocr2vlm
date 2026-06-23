@@ -1,0 +1,31 @@
+\begin{table}[!t]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Top (Exp.~A): OCR parsing spectrum.} Mean CER (over both domains)
+and downstream full-modality accuracy of each fusion paradigm when the document is
+read by three engines spanning CER 0.4--11.6\%. Across this range the
+decision accuracy moves by at most 0.016, so parsing quality is not the
+binding factor. \textbf{Bottom (Exp.~B): foundation encoders.} Full accuracy /
+accuracy-on-conflict (auto domain) when ResNet-18 is replaced by CLIP, SigLIP, or
+DINOv2 (MPNet text). Stronger encoders raise absolute accuracy but do not change the
+ordering: late/evidential fusion stays best on conflicting evidence.}
+\label{tab:exp}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l c c c c}
+\toprule
+\multicolumn{5}{l}{\textit{Exp.~A -- OCR engine} \quad (CER, then accuracy per paradigm)} \\
+\textbf{Engine} & \textbf{CER\%} & \textbf{Early} & \textbf{Interm.} & \textbf{Late/Ev.} \\
+\midrule
+\quad GOT-OCR2 (VLM) & 11.6 & 0.844 & 0.830 & 0.874 \\
+\quad EasyOCR (CNN) & 4.5 & 0.853 & 0.843 & 0.876 \\
+\quad docTR (deep) & 0.4 & 0.850 & 0.845 & 0.873 \\
+\midrule
+\multicolumn{5}{l}{\textit{Exp.~B -- image encoder} \quad (full acc.\,/\,conflict acc., auto)} \\
+\textbf{Encoder} & & \textbf{Early} & \textbf{Interm.} & \textbf{Late/Ev.} \\
+\midrule
+\quad ResNet-18 & & 0.867/0.455 & 0.860/0.411 & 0.881/0.635 \\
+\quad CLIP-L & & 0.907/0.618 & 0.893/0.549 & 0.901/0.737 \\
+\quad SigLIP & & 0.910/0.643 & 0.896/0.577 & 0.922/0.848 \\
+\quad DINOv2 & & 0.901/0.582 & 0.878/0.484 & 0.920/0.801 \\
+\bottomrule
+\end{tabular}}
+\end{table}
